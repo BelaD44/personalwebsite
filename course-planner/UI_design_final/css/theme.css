@@ -1,0 +1,107 @@
+/* Presentation layer shared by the planner and its syllabus viewer. */
+:root {
+  color-scheme: light;
+  --ut-orange: #bf5700;
+  --bg: #eae9e6; --panel: #fff; --surface: #f5f4f1; --hover: #eae6e1;
+  --ink: #302e2b; --muted: #65605b; --line: #dcd8d2; --edge: #aaa49d;
+  --brand: var(--ut-orange); --primary: #884822; --primary-hover: #723b1c; --primary-ink: #fff;
+  --ok: #476448; --ok-bg: #e8eee7; --bad: #874a45; --bad-bg: #f3e8e6;
+  --warn: #745832; --warn-bg: #f2ece1; --info-bg: #f3eae2; --neutral-bg: #edece9;
+  --shadow: 0 1px 3px rgb(47 41 34 / 5%); --radius: 3px;
+  accent-color: var(--primary);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191918; --panel: #242423; --surface: #2c2b29; --hover: #383632;
+  --ink: #f1eeea; --muted: #bdb7af; --line: #46433f; --edge: #746e67;
+  --brand: #d6986a; --primary: #d8a47e; --primary-hover: #e4b797; --primary-ink: #2c2018;
+  --ok: #b0c7a8; --ok-bg: #303b30; --bad: #dcb0a9; --bad-bg: #423330;
+  --warn: #d6bd91; --warn-bg: #403a2f; --info-bg: #40352e; --neutral-bg: #353431;
+  --shadow: 0 1px 3px rgb(0 0 0 / 14%);
+}
+.topbar {
+  background: var(--ut-orange);
+  color: #fff;
+  border-bottom: 3px solid var(--ut-orange); padding: 12px 18px;
+}
+.brand { display: grid; grid-template-columns: auto 1fr; column-gap: 11px; align-items: center; }
+.brand::before {
+  content: ""; grid-row: span 2; width: 30px; height: 30px; border-radius: var(--radius);
+  border: 1px solid #aaa59e;
+  background: linear-gradient(90deg, transparent 28%, #d1cdc7 28% 32%, transparent 32% 65%, #d1cdc7 65% 69%, transparent 69%),
+    linear-gradient(0deg, transparent 62%, #d1cdc7 62% 66%, transparent 66%);
+}
+.brand h1, .col-head h2 { letter-spacing: -.025em; }
+.brand .sub { color: #fff; opacity: 1; }
+.topbar .btn, .topbar .btn.danger { background: #403e3b; color: #f6f4f0; border-color: #706c66; }
+.topbar .btn.danger { color: #e5c4ba; }
+.topbar .btn:hover:not(:disabled) { background: #504c46; }
+.theme-toggle span {
+  display: inline-block; width: 23px; height: 14px; padding: 2px;
+  border-radius: 20px; background: #6a6761;
+}
+.theme-toggle span::after { content: ""; display: block; background: #fff; border-radius: 50%; width: 10px; height: 10px; }
+.theme-toggle[aria-pressed="true"] span { background: var(--ut-orange); }
+.theme-toggle[aria-pressed="true"] span::after { transform: translateX(9px); }
+.demo-banner { background: var(--surface); border-color: var(--line); color: var(--muted); }
+.col { box-shadow: var(--shadow); }
+.col-head { background: var(--surface); padding-block: 11px; }
+.col-head h2 { display: flex; gap: 9px; align-items: center; }
+.col-head h2::before { content: ""; width: 3px; height: 1em; border-radius: 2px; background: var(--brand); }
+.filters { background: var(--panel); }
+.sec-card, .card, .menu, .popover, .filter-options, .info-tip, dialog {
+  background-color: var(--panel); color: var(--ink); border-color: var(--line);
+}
+.sec-card { border-left-color: var(--ok); box-shadow: var(--shadow); }
+.sec-card.status-closed { border-left-color: var(--warn); }
+.sec-card.status-cancelled { background: var(--surface); border-left-color: var(--bad); }
+.sec-top .course { font-weight: 700; }
+.sec-top .uniq, .stats dd, .clock-now { font-variant-numeric: tabular-nums; }
+.sec-restr, .evt-conflicts { color: var(--warn); }
+.stats div, .week-head div, .manual-actions section, .empty, .hours { background: var(--surface); }
+.stats dd { color: var(--primary); }
+.requirements { border-inline-start: 3px solid var(--edge); }
+.day-col:nth-child(odd) { background-color: var(--surface); }
+.divider::after { background: var(--edge); }
+label, .picker legend { color: var(--ink); }
+.btn, input[type=text], input[type=number], input[type=time], select, .info-btn, #filter-picker summary {
+  background: var(--panel); color: var(--ink); border-color: var(--edge);
+}
+.btn { border-radius: var(--radius); }
+.btn:hover:not(:disabled), .menu button:hover, .menu button:focus, .tag-x:hover { background: var(--hover); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn.danger { border-color: color-mix(in srgb, var(--bad) 55%, var(--panel)); }
+.btn.danger.solid, .btn.danger.solid:hover:not(:disabled) { background: var(--bad); color: var(--panel); }
+.tag, .chip.reg, .banner.queued { color: var(--primary); background: var(--info-bg); }
+.tag-x { color: var(--primary); }
+.banner.queued, .empty { border-color: var(--edge); }
+.fit.ok { background: var(--ok-bg); }
+.fit.bad, .precheck { background: var(--bad-bg); color: var(--bad); }
+.clock-card.is-before, .clock-card.is-open { background: var(--surface); border-color: var(--line); }
+.clock-card.is-before { border-top: 3px solid var(--warn); }
+.clock-card.is-open { border-top: 3px solid var(--ok); }
+.evt-conflicts { background: var(--warn-bg); }
+.blk.evt, .evt-swatch { color: var(--ink); background-color: var(--neutral-bg); border-color: var(--edge); }
+.blk.evt .conf-flag { color: var(--bad); }
+.menu, dialog, .filter-options, .popover { box-shadow: 0 12px 32px rgb(0 0 0 / 20%); }
+dialog::backdrop { background: rgb(12 22 29 / 62%); }
+:focus-visible { outline-color: var(--brand); }
+.syllabus { background: var(--panel); color: var(--ink); }
+.syllabus .mock { background: var(--warn-bg); border: 1px solid var(--line); border-inline-start: 3px solid var(--warn); }
+.syllabus .meta { color: var(--muted); }
+.syllabus td, .syllabus th { border-color: var(--line); }
+.syllabus th { background: var(--surface); }
+
+/* Use the same small corner on rectangular surfaces and controls. */
+.card, .sec-card, .stats div, .manual-actions section, .requirements, .week,
+.btn, .badge, .count, .tag, .chip, .fit, .sample-tag, .empty, .picker,
+.cart li, .banner, .attempt, .results li, .precheck, .evt-conflicts,
+.menu, .menu button, .popover, .filter-options, .info-tip, dialog, .toast,
+input[type=text], input[type=number], input[type=time], select, #filter-picker summary,
+.blk, .swatch, .syllabus .mock { border-radius: var(--radius); }
+.dist-bar { background: var(--primary); }
+.attempt.ok { border-color: var(--ok); }
+.attempt.fail { border-color: var(--bad); }
+.blk.conflict { outline-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.blk.conflict::after { background: rgb(80 32 26 / 28%); }
