@@ -30,6 +30,31 @@
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}.sketch-gallery { margin: 36px 0; }
+.sketch-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.sketch-controls button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sketch-controls button:hover { border-color: var(--accent); }
+.sketch-slide[hidden] { display: none; }
+.sketch-slide img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 720px;
+  margin: auto;
+  object-fit: contain;
+  background: white;
 }</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><a class="brand" href="../index.html">Béla Doehler</a><nav aria-label="Main navigation"><a href="../index.html">All projects ↗</a><a href="#research">Research</a><a href="#concepts">Concepts</a><a href="#prototypes">Prototypes</a><a href="#next">Next steps</a></nav></div></header><main id="main" class="wrap">
 <div class="hero project-hero"><div class="eyebrow">Design class project · UT Austin · Fall 2026</div><h1>From scattered tabs to one registration workflow.</h1><p class="lead">A research-led redesign of how UT students find courses, build schedules, prepare backups, and register when their window opens.</p><div class="meta"><span>Customer needfinding</span><span>Functional modeling</span><span>House of Quality</span><span>Concept generation</span><span>Interface design</span></div><div class="stats"><div class="stat"><strong>10</strong><span>CNA interview records</span></div><div class="stat"><strong>38</strong><span>Survey respondents; 32 complete</span></div><div class="stat"><strong>5</strong><span>Documented layout concepts</span></div><div class="stat"><strong>2</strong><span>Final Prototypes: Proof of Concept and UI Design</span></div></div><p class="fine">Project scope: an interaction-layer proof of concept using test data. It is not connected to UT’s student information system.</p></div>
 <nav class="toc" aria-label="On this page"><a href="#mission">Mission</a><a href="#research">Needfinding</a><a href="#persona">Persona</a><a href="#models">Models</a><a href="#quality">House of Quality</a><a href="#concepts">Ideas</a><a href="#selection">Selection</a><a href="#prototypes">Prototypes</a><a href="#next">Future work</a></nav>
@@ -138,7 +163,61 @@
     <a href="figures/TrizTips.pdf">TRIZ tradeoffs ↗</a>
   </div>
 </section>
-<section class="chapter" id="concepts"><span class="section-no">06 / Idea generation and preliminary prototypes</span><h2>Explore five ways to organize the same job.</h2><p class="chapter-intro">The project used a mind map, 6-3-5 ideation, design by analogy, TRIZ, and five annotated interface sketches. The sketches serve as preliminary, low-fidelity prototypes that preceded the separate browser prototypes below.</p><div class="concept-grid"><article class="concept selected"><strong>01 · Three-panel dashboard</strong><p>Course search, calendar, and registration cart remain visible together. Backups attach to cart items and results appear on the calendar.</p></article><article class="concept"><strong>02 · Calendar-first</strong><p>A large weekly calendar anchors the page; course details open in a popup and a persistent bar shows the cart and estimates.</p></article><article class="concept"><strong>03 · Guided wizard</strong><p>Students move through finding, choosing, registering, and exporting with a visible progress path.</p></article><article class="concept"><strong>04 · Schedule generator</strong><p>The system ranks conflict-free schedules using preferences such as late starts or a free Friday.</p></article><article class="concept"><strong>05 · Command bar</strong><p>Autocomplete, pasted unique numbers, and keyboard shortcuts favor experienced users who prioritize speed.</p></article></div><figure class="figure-clean">
+<section class="chapter" id="concepts"><span class="section-no">06 / Idea generation and preliminary prototypes</span><h2>Explore five ways to organize the same job.</h2><p class="chapter-intro">The project used a mind map, 6-3-5 ideation, design by analogy, TRIZ, and five annotated interface sketches. The sketches serve as preliminary, low-fidelity prototypes that preceded the separate browser prototypes below.</p><div class="concept-grid"><article class="concept selected"><strong>01 · Three-panel dashboard</strong><p>Course search, calendar, and registration cart remain visible together. Backups attach to cart items and results appear on the calendar.</p></article><article class="concept"><strong>02 · Calendar-first</strong><p>A large weekly calendar anchors the page; course details open in a popup and a persistent bar shows the cart and estimates.</p></article><article class="concept"><strong>03 · Guided wizard</strong><p>Students move through finding, choosing, registering, and exporting with a visible progress path.</p></article><article class="concept"><strong>04 · Schedule generator</strong><p>The system ranks conflict-free schedules using preferences such as late starts or a free Friday.</p></article><article class="concept"><strong>05 · Command bar</strong><p>Autocomplete, pasted unique numbers, and keyboard shortcuts favor experienced users who prioritize speed.</p></article></div>
+  <h3>6-3-5 sketch exploration</h3>
+<p>Six sheets of rapid sketches explored how course search, scheduling, and registration might fit together. Use the arrows to browse; select an image to open it at full size.</p>
+
+<div class="sketch-gallery" id="sketch-gallery">
+  <div class="sketch-controls">
+    <button type="button" data-step="-1" aria-label="Previous sketch">← Previous</button>
+    <span class="sketch-count" aria-live="polite">1 / 6</span>
+    <button type="button" data-step="1" aria-label="Next sketch">Next →</button>
+  </div>
+
+  <figure class="sketch-slide">
+    <a href="figures/635-1.webp" target="_blank" rel="noopener noreferrer">
+      <img src="figures/635-1.webp" alt="6-3-5 sketch sheet 1: split course list and calendar layouts">
+    </a>
+    <figcaption>1 / Split layouts test adjustable space between course search and the calendar. The notes also suggest automatic registration and PDF, calendar, or image export.</figcaption>
+  </figure>
+
+  <figure class="sketch-slide" hidden>
+    <a href="figures/635-2.webp" target="_blank" rel="noopener noreferrer">
+      <img src="figures/635-2.webp" alt="6-3-5 sketch sheet 2: search, schedule, and registration steps">
+    </a>
+    <figcaption>2 / A three-step flow moves from course search to scheduling to registration. An “auto” option links backup classes to registration, with calendar export after completion.</figcaption>
+  </figure>
+
+  <figure class="sketch-slide" hidden>
+    <a href="figures/635-3.webp" target="_blank" rel="noopener noreferrer">
+      <img src="figures/635-3.webp" alt="6-3-5 sketch sheet 3: course and registration interface options">
+    </a>
+    <figcaption>3 / These alternatives explore how much to separate course information from registration actions, including waitlist controls and schedule export.</figcaption>
+  </figure>
+
+  <figure class="sketch-slide" hidden>
+    <a href="figures/635-4.webp" target="_blank" rel="noopener noreferrer">
+      <img src="figures/635-4.webp" alt="6-3-5 sketch sheet 4: resizable panels and calendar blocks">
+    </a>
+    <figcaption>4 / A resizable window lets students give more room to the task at hand. Another sketch considers moving class blocks directly within a calendar.</figcaption>
+  </figure>
+
+  <figure class="sketch-slide" hidden>
+    <a href="figures/635-5.webp" target="_blank" rel="noopener noreferrer">
+      <img src="figures/635-5.webp" alt="6-3-5 sketch sheet 5: conflict highlighting and personal calendar events">
+    </a>
+    <figcaption>5 / Calendar concepts highlight conflicting classes and make room for personal events, so students can evaluate a schedule before registering.</figcaption>
+  </figure>
+
+  <figure class="sketch-slide" hidden>
+    <a href="figures/635-6.webp" target="_blank" rel="noopener noreferrer">
+      <img src="figures/635-6.webp" alt="6-3-5 sketch sheet 6: course list, cart, and schedule preview">
+    </a>
+    <figcaption>6 / A course list, registration area, and schedule preview bring planning and action into the same view.</figcaption>
+  </figure>
+</div>
+
+<p class="fine">Ideas carried forward include resizable page sections, a choice to enable automatic registration, and schedule export in multiple formats. These sketches proposed the interactions; the later prototypes show how they developed.</p><figure class="figure-clean">
   <img
     src="figures/mindmap.png"
     alt="Mind map used to generate course registration redesign ideas."
@@ -270,4 +349,25 @@
     </article>
   </div>
 </section>
-<section class="chapter" id="next"><span class="section-no">09 / Beta plan and future work</span><h2>Test the design before connecting it to real registration.</h2><div class="cards"><article class="card"><h3>01 · Model the beta</h3><p>Use a screen-design file or equivalent CAD-style interface specification to define the component library, desktop and 13-inch laptop layouts, states, and interaction flows.</p></article><article class="card"><h3>02 · Run task-based trials</h3><p>Test with undergraduates and graduate students. Compare the current workflow with the prototype on a four-class registration scenario and a full-section backup scenario.</p></article><article class="card"><h3>03 · Check system feasibility</h3><p>Validate course data access, authentication, seat freshness, waitlist rules, accessibility, and load behavior with the registrar and university IT before any live integration.</p></article></div><div class="outcome"><span class="eyebrow">Current outcome</span><h3>A research-backed direction, with validation still ahead.</h3><p>The semester work establishes the problem, prioritized needs, models, five layout concepts, and two separate browser prototypes. Preliminary reviewers support the three-panel structure while pointing to density and clarity issues. The next step is a measured usability study and beta specification.</p></div></section></main><footer class="wrap">Béla Doehler · One-page UT registration concept · <a href="../index.html">Back to all projects ↗</a></footer></body></html>
+<section class="chapter" id="next"><span class="section-no">09 / Beta plan and future work</span><h2>Test the design before connecting it to real registration.</h2><div class="cards"><article class="card"><h3>01 · Model the beta</h3><p>Use a screen-design file or equivalent CAD-style interface specification to define the component library, desktop and 13-inch laptop layouts, states, and interaction flows.</p></article><article class="card"><h3>02 · Run task-based trials</h3><p>Test with undergraduates and graduate students. Compare the current workflow with the prototype on a four-class registration scenario and a full-section backup scenario.</p></article><article class="card"><h3>03 · Check system feasibility</h3><p>Validate course data access, authentication, seat freshness, waitlist rules, accessibility, and load behavior with the registrar and university IT before any live integration.</p></article></div><div class="outcome"><span class="eyebrow">Current outcome</span><h3>A research-backed direction, with validation still ahead.</h3><p>The semester work establishes the problem, prioritized needs, models, five layout concepts, and two separate browser prototypes. Preliminary reviewers support the three-panel structure while pointing to density and clarity issues. The next step is a measured usability study and beta specification.</p></div></section></main><footer class="wrap">Béla Doehler · One-page UT registration concept · <a href="../index.html">Back to all projects ↗</a></footer><script>
+(() => {
+  const gallery = document.getElementById("sketch-gallery");
+  const slides = [...gallery.querySelectorAll(".sketch-slide")];
+  const counter = gallery.querySelector(".sketch-count");
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== current;
+    });
+    counter.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  gallery.querySelectorAll("button[data-step]").forEach(button => {
+    button.addEventListener("click", () => {
+      showSlide(current + Number(button.dataset.step));
+    });
+  });
+})();
+</script></body></html>
