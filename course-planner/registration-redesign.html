@@ -144,7 +144,71 @@
     alt="Mind map used to generate course registration redesign ideas."
     style="width: 100%; height: auto; max-height: none;"
   ><figcaption>Mind map from the project’s idea-generation stage.</figcaption></figure><div class="source-list"><a href="figures/Concept_Sketches.pdf">Five annotated concept sketches ↗</a><a href="figures/635.pdf">6-3-5 ideation sheets ↗</a><a href="figures/design_by_analogy.pdf">Design by analogy ↗</a></div></section>
-<section class="chapter" id="selection"><span class="section-no">07 / Concept selection</span><h2>A provisional decision matrix favors the three-panel layout.</h2><p class="chapter-intro">This comparison is an editorial assessment of the five documented sketches against the recorded needs. It is a proposed selection exercise, not a student-tested Pugh chart from the project files. “Strong” means the feature is explicitly visible or described in the sketch; “partial” means it could be supported but is not fully shown.</p><div class="table-wrap"><table class="mini"><thead><tr><th>Concept</th><th>One-page overview</th><th>Visible conflict check</th><th>Prepared backups</th><th>Fast batch action</th></tr></thead><tbody><tr><td>Three-panel dashboard</td><td class="yes">Strong</td><td class="yes">Strong</td><td class="yes">Strong</td><td class="yes">Strong</td></tr><tr><td>Calendar-first</td><td class="yes">Strong</td><td class="maybe">Partial</td><td class="maybe">Partial</td><td class="yes">Strong</td></tr><tr><td>Guided wizard</td><td class="no">Limited</td><td class="yes">Strong</td><td class="yes">Strong</td><td class="maybe">Partial</td></tr><tr><td>Schedule generator</td><td class="maybe">Partial</td><td class="yes">Strong</td><td class="yes">Strong</td><td class="yes">Strong</td></tr><tr><td>Command bar</td><td class="maybe">Partial</td><td class="no">Limited</td><td class="yes">Strong</td><td class="yes">Strong</td></tr></tbody></table></div><p>The three-panel concept is the best starting direction for a testable prototype because its sketch explicitly keeps search, schedule, cart, backups, and registration in view. A later user test should verify whether this density works on a 13-inch laptop.</p></section>
+<section class="chapter" id="selection">
+  <span class="section-no">07 / Concept selection</span>
+  <h2>Choose the layout using a weighted Pugh chart.</h2>
+  <p class="chapter-intro">Five concepts were compared across ten criteria. Each criterion’s weight comes from the customer needs assigned to it: 37 needs contributed 136 importance points in total. A plus scores +1, a minus scores −1, and a zero scores 0; each score is multiplied by its criterion weight.</p>
+
+  <div class="table-wrap">
+    <table class="mini" style="min-width: 880px; text-align: center;">
+      <caption class="fine" style="caption-side: top; text-align: left; padding-bottom: 12px;">
+        Weighted Pugh chart · + advantage · 0 neutral · − disadvantage
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" style="text-align: left;">Criterion</th>
+          <th scope="col">Weight</th>
+          <th scope="col">Three-panel<br>dashboard</th>
+          <th scope="col">Calendar-first</th>
+          <th scope="col">Guided wizard</th>
+          <th scope="col">Schedule<br>generator</th>
+          <th scope="col">Command bar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row" style="text-align: left;">Ease of use</th><td>11%</td><td class="yes">+</td><td>0</td><td class="yes">+</td><td class="yes">+</td><td class="no">−</td></tr>
+        <tr><th scope="row" style="text-align: left;">Speed of registration</th><td>10%</td><td>0</td><td>0</td><td class="no">−</td><td class="yes">+</td><td class="yes">+</td></tr>
+        <tr><th scope="row" style="text-align: left;">Visual clarity</th><td>15%</td><td>0</td><td class="yes">+</td><td class="yes">+</td><td>0</td><td class="no">−</td></tr>
+        <tr><th scope="row" style="text-align: left;">Information availability</th><td>14%</td><td>0</td><td class="no">−</td><td class="no">−</td><td class="no">−</td><td class="yes">+</td></tr>
+        <tr><th scope="row" style="text-align: left;">Automation</th><td>5%</td><td>0</td><td>0</td><td class="yes">+</td><td class="yes">+</td><td>0</td></tr>
+        <tr><th scope="row" style="text-align: left;">Variety of features</th><td>11%</td><td>0</td><td>0</td><td class="no">−</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row" style="text-align: left;">Error prevention</th><td>11%</td><td>0</td><td class="yes">+</td><td class="yes">+</td><td class="yes">+</td><td>0</td></tr>
+        <tr><th scope="row" style="text-align: left;">Recovery from failure</th><td>6%</td><td>0</td><td>0</td><td>0</td><td class="yes">+</td><td>0</td></tr>
+        <tr><th scope="row" style="text-align: left;">User control</th><td>10%</td><td>0</td><td class="yes">+</td><td class="no">−</td><td class="no">−</td><td class="yes">+</td></tr>
+        <tr><th scope="row" style="text-align: left;">Implementation feasibility</th><td>7%</td><td class="yes">+</td><td class="no">−</td><td class="no">−</td><td class="no">−</td><td>0</td></tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" style="text-align: left;">Weighted net score</th>
+          <td>—</td>
+          <td><strong>+18</strong></td>
+          <td>+15</td>
+          <td>−10</td>
+          <td>+12</td>
+          <td>+8</td>
+        </tr>
+        <tr>
+          <th scope="row" style="text-align: left;">Rank</th>
+          <td>—</td>
+          <td><strong>1st</strong></td>
+          <td>2nd</td>
+          <td>5th</td>
+          <td>3rd</td>
+          <td>4th</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Selected concept: three-panel dashboard</strong>
+    <p>It ranked first with a weighted net score of +18 and was taken forward to the working prototype. Although it tied the schedule generator on the unweighted net score (+2), the generator lost points on information availability and user control—two heavily weighted criteria.</p>
+  </div>
+
+  <div class="source-list">
+    <a href="figures/Weighted Pugh Chart.pdf">Complete weighted Pugh chart ↗</a>
+  </div>
+</section>
 <section class="chapter" id="prototypes">
   <span class="section-no">08 / Prototyping and user feedback</span>
   <h2>Build the workflow, then refine how it feels.</h2>
@@ -190,7 +254,7 @@
     <p>Saved schedules, batch registration, and prepared backups reduce repeated typing and clicking when the registration window opens.</p>
   </article>
 </div>
-  <h3>Final prototypes</h3>
+  <h3 style="margin-top: 48px;">Final prototypes</h3>
   <div class="two-col">
     <article class="artifact">
       <span class="status done">Works-like · built</span>
