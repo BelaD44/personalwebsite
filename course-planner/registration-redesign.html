@@ -112,38 +112,28 @@
   <h2>Expand the system boundary from a transaction to a full workflow.</h2>
 
   <div class="two-col">
-    <div class="model">
-      <h3>Before redesign · black box</h3>
-      <p class="fine">Inputs: student action, prerequisites, class schedule, and class information.</p>
-      <div class="flow">
-        <span>Enter unique number and action</span>
-        <b>→</b>
-        <span>Register student for classes</span>
-        <b>→</b>
-        <span>Confirmation, registered schedule, conflicts, and waitlist status</span>
-      </div>
-    </div>
+    <figure class="figure-clean">
+      <a href="figures/black-box-before.png" target="_blank" rel="noopener noreferrer">
+        <img
+          src="figures/black-box-before.png"
+          alt="Before-redesign black box showing registration inputs and outputs"
+          style="width: 100%; height: auto; max-height: none;"
+        >
+      </a>
+      <figcaption><strong>Before redesign.</strong> The system takes class and student information, performs registration, and returns a result or conflict.</figcaption>
+    </figure>
 
-    <div class="model">
-      <h3>After redesign · black box</h3>
-      <p class="fine">The proposed boundary includes planning as well as registration.</p>
-      <div class="flow">
-        <span>Student preferences, course data, and status data</span>
-        <b>→</b>
-        <span>Plan, validate, and register in one interface</span>
-        <b>→</b>
-        <span>Saved plans, conflict warnings, results, and an exportable schedule</span>
-      </div>
-    </div>
+    <figure class="figure-clean">
+      <a href="figures/black-box-after.png" target="_blank" rel="noopener noreferrer">
+        <img
+          src="figures/black-box-after.png"
+          alt="After-redesign black box adding personal schedule input and schedule export"
+          style="width: 100%; height: auto; max-height: none;"
+        >
+      </a>
+      <figcaption><strong>After redesign.</strong> Planning includes the student’s personal schedule and produces an exportable class schedule.</figcaption>
+    </figure>
   </div>
-
-  <figure class="figure-clean">
-    <img
-      src="figures/Bela_blackbox.jpg"
-      alt="Original black box model showing inputs and outputs of class registration"
-    >
-    <figcaption>Original black box diagram from the class project.</figcaption>
-  </figure>
 
   <h3>Before redesign · functional model</h3>
   <figure class="figure-clean wide">
@@ -169,8 +159,7 @@
     <figcaption>The proposed model connects course search and calendar planning to primary and backup carts, registration checks, waitlists, results, and export.</figcaption>
   </figure>
 
-  <p class="fine">The after-redesign diagram maps the intended system. Features requiring live university data or registration access remain conceptual in the browser prototypes.</p>
-
+  <p class="fine">The after-redesign diagrams map the intended system. Features requiring live university data or registration access remain conceptual in the browser prototypes.</p>
 </section>
 <section class="chapter" id="quality">
   <span class="section-no">05 / House of Quality</span>
