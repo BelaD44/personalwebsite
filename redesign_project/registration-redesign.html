@@ -416,7 +416,45 @@
     </article>
   </div>
 </section>
-<section class="chapter" id="next"><span class="section-no">09 / Beta plan and future work</span><h2>Test the design before connecting it to real registration.</h2><div class="cards"><article class="card"><h3>01 · Model the beta</h3><p>Use a screen-design file or equivalent CAD-style interface specification to define the component library, desktop and 13-inch laptop layouts, states, and interaction flows.</p></article><article class="card"><h3>02 · Run task-based trials</h3><p>Test with undergraduates and graduate students. Compare the current workflow with the prototype on a four-class registration scenario and a full-section backup scenario.</p></article><article class="card"><h3>03 · Check system feasibility</h3><p>Validate course data access, authentication, seat freshness, waitlist rules, accessibility, and load behavior with the registrar and university IT before any live integration.</p></article></div><div class="outcome"><span class="eyebrow">Current outcome</span><h3>A research-backed direction, with validation still ahead.</h3><p>The semester work establishes the problem, prioritized needs, models, five layout concepts, and two separate browser prototypes. Preliminary reviewers support the three-panel structure while pointing to density and clarity issues. The next step is a measured usability study and beta specification.</p></div></section></main><footer class="wrap">Béla Doehler · One-page UT registration concept · <a href="../index.html">Back to all projects ↗</a></footer><script>
+<section class="chapter" id="next">
+  <span class="section-no">09 / Beta plan and future work</span>
+  <h2>Test the design as a hosted system.</h2>
+  <p class="chapter-intro">The UI design prototype already combines visual design with proof-of-concept functionality. A beta would add a staging service and synthetic records, allowing students to test a more realistic workflow without connecting to UT’s live registration system.</p>
+
+  <figure class="figure-clean wide">
+    <a href="figures/beta-prototype-architecture.png" target="_blank" rel="noopener noreferrer">
+      <img
+        src="figures/beta-prototype-architecture.png"
+        alt="Proposed beta architecture: student browser, staging API, validation service, and synthetic test database"
+        style="width: 100%; height: auto; max-height: none;"
+      >
+    </a>
+    <figcaption>Proposed beta architecture. The existing three-panel interface would communicate with a staging API that checks simulated registration rules against synthetic course and student records. Select the diagram to enlarge it.</figcaption>
+  </figure>
+
+  <div class="cards">
+    <article class="card">
+      <h3>01 · Build the staged beta</h3>
+      <p>Host the existing interface on a test server. Move saved plans, carts, and simulated registration requests into a staging API and test database. Model eligibility, conflicts, seat counts, waitlists, and batch results without using real student records.</p>
+    </article>
+
+    <article class="card">
+      <h3>02 · Run task-based trials</h3>
+      <p>Ask undergraduates and graduate students to build a four-class schedule, recover when a section is full, and interpret registration results. Compare their experience with the current workflow, recording completion time, errors, hesitation, and readability on a 13-inch laptop.</p>
+    </article>
+
+    <article class="card">
+      <h3>03 · Assess future integration</h3>
+      <p>Work with the Registrar’s Office and Enterprise Platforms to review data access, authentication, validation rules, seat freshness, accessibility, and peak-load behavior. Any connection to live registration would depend on those checks and university approval.</p>
+    </article>
+  </div>
+
+  <div class="outcome">
+    <span class="eyebrow">Current outcome and outlook</span>
+    <h3>A working interface, with system validation ahead.</h3>
+    <p>The semester work established the student needs, system models, concept selection, and browser prototypes. Preliminary feedback supported the three-panel structure while identifying clarity and density issues. The next step is a hosted beta with synthetic data and measured user trials, followed by a feasibility review for any live integration.</p>
+  </div>
+</section>
 (() => {
   const gallery = document.getElementById("sketch-gallery");
   const slides = [...gallery.querySelectorAll(".sketch-slide")];
