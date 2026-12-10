@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Béla Doehler’s engineering portfolio project on the synthesis, fabrication, and testing of a single-motor walking hexapod.">
+<title>Single-motor hexapod — Béla Doehler</title>
+<style>
+:root { --paper:#f7f6f2; --ink:#24303a; --muted:#53646c; --accent:#193d66; --line:#dcded8; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.65 system-ui,-apple-system,sans-serif; }
+.wrap { width:min(1120px,calc(100% - 48px)); margin:auto; }
+a { color:var(--accent); text-underline-offset:4px; }
+a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.skip { position:absolute; top:-6em; background:white; padding:8px; }.skip:focus { top:0; }
+header,section,footer { border-bottom:1px solid var(--line); }
+.bar,nav { display:flex; align-items:center; flex-wrap:wrap; gap:20px; }
+.bar { justify-content:space-between; padding:20px 0; }
+nav { font-size:14px; }.bar a { text-decoration:none; }.bar a:hover { text-decoration:underline; }
+.brand { font-weight:750; color:var(--ink); }
+.hero,.split,.pair,.cards,.stats { display:grid; gap:32px; }
+.hero { grid-template-columns:1fr 1fr; padding:66px 0 24px; align-items:center; }
+.kicker { color:var(--accent); font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+h1,h2,h3,p,figure { margin:0; }h1,h2 { letter-spacing:-.045em; line-height:1.06; }
+h1 { font-size:clamp(46px,5.5vw,78px); margin:16px 0 22px; }h2 { font-size:clamp(32px,4vw,48px); margin:12px 0 22px; max-width:24ch; }
+h3 { font-size:20px; line-height:1.3; margin-bottom:9px; }p+p { margin-top:14px; }
+.lead { font-size:21px; line-height:1.5; color:var(--muted); max-width:49ch; }
+.frame { position:relative; isolation:isolate; display:grid; place-items:center; aspect-ratio:1.95; background-color:#efede6; background-image:linear-gradient(#dddcd466 1px,transparent 1px),linear-gradient(90deg,#dddcd466 1px,transparent 1px); background-size:22px 22px; border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+.frame span { background:#f7f6f2; padding:5px 12px; font-size:13px; color:var(--muted); }
+.frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--paper); }
+.hero .frame { aspect-ratio:1.55; }figcaption,.fine { font-size:13px; color:var(--muted); line-height:1.55; }figcaption { margin-top:8px; }
+.stats { grid-template-columns:repeat(3,1fr); gap:12px; border-block:1px solid var(--line); padding:20px 0; }
+.stats strong { display:block; font-size:32px; line-height:1.25; letter-spacing:-.04em; }.stats span { color:var(--muted); font-size:13px; }
+section { padding:54px 0; }.split { grid-template-columns:.83fr 1.2fr; gap:55px; }.pair { grid-template-columns:1fr 1fr; }.cards { grid-template-columns:repeat(3,1fr); gap:18px; }
+article { background:white; border-top:2px solid var(--accent); padding:22px; }
+article p { font-size:16px; }.space { margin-top:26px; }
+details { border-block:1px solid var(--line); margin-top:24px; padding:14px 0; }summary { cursor:pointer; font-weight:650; }pre { overflow:auto; font-size:14px; background:white; padding:16px; }
+.note { background:#eeebe3; border-left:3px solid var(--accent); padding:18px 22px; margin-top:18px; }
+dl { margin:0; }dt { font-weight:700; }dd { margin:4px 0 20px; }
+.result { background:#193d66; color:white; padding:28px; }.result h3 { font-size:24px; }
+footer { padding:28px 0; font-size:13px; }
+@media(max-width:760px) { .wrap { width:calc(100% - 32px); }.hero,.split,.pair,.cards { grid-template-columns:1fr; gap:20px; }.hero,section { padding-top:36px; }.bar { gap:8px; }nav { gap:12px; }.stats strong { font-size:25px; }.lead { font-size:19px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="#main">Béla Doehler</a>
+<nav aria-label="Project sections"><a href="#task">Brief</a><a href="#synthesis">Linkage synthesis</a><a href="#build">Build</a><a href="#testing">Testing</a></nav></div></header>
+<main class="wrap" id="main">
+<div class="hero"><div><div class="kicker">ME 380R · Robot Mechanism Design</div>
+<h1>Single-motor hexapod</h1>
+<p class="lead">Six legs share one motor. To get the robot onto a ledge, we had to design when each foot moved forward as carefully as how high it lifted.</p></div>
+<figure>
+        <div class="frame"><span aria-hidden="true">Assembled hexapod</span><img src="figures/hexapod-assembled.jpg" alt="Assembled hexapod" onerror="this.hidden=true"></div>
+        <figcaption>Six Jansen legs arranged in pairs around the front, middle, and rear axles.</figcaption>
+      </figure></div>
+<div class="stats"><div><strong>20 mm</strong><span>Required ledge height</span></div><div><strong>25 mm</strong><span>Ledge climbed in testing</span></div><div><strong>1 motor</strong><span>Driving all six legs</span></div></div>
+
+<section id="task" class="split"><div><div class="kicker">Design brief</div><h2>Walk forward and step onto a ledge</h2></div>
+<div><p>We set a 30 mm foot-lift target to give the robot 10 mm of clearance over a 20 mm ledge. A Jansen linkage turns continuous crank rotation into a closed foot path. On the lower part of that path, the foot pushes backward against the floor. On the return, it lifts and swings forward. The six legs move in two alternating groups of three.</p>
+<div class="note"><h3>My contribution</h3><p>I worked with my teammates to plan the foot path and design the loss function. I modeled the linkage and full robot assembly in Onshape, compiled the parts list, designed and printed the chassis brackets, mounted the motor, and assembled the drivetrain.</p><p class="fine">Team 16 · Béla Doehler, Jed McPike, and Elisante Msengi</p></div></div></section>
+
+<section id="synthesis"><div class="kicker">Linkage synthesis</div><h2>Lift before swinging forward</h2>
+<div class="pair"><div><p>Our first teardrop-shaped foot path looked suitable for walking. But the foot swept 33 mm forward while it was still below the ledge height, where it could catch the vertical face. We switched to a pill-shaped target with a flat stance and a raised return.</p><p>In the body-frame simulation, the teardrop candidate cleared 20 mm for only 29 mm of its 62 mm return. The final linkage stayed above that height across its full 103 mm return.</p></div>
+<figure>
+        <div class="frame"><span aria-hidden="true">Teardrop and pill foot paths</span><img src="figures/foot-path-comparison.png" alt="Teardrop and pill foot paths" onerror="this.hidden=true"></div>
+        <figcaption>Foot travel relative to the chassis over one crank revolution. The 20 mm threshold marks the top of the ledge.</figcaption>
+      </figure></div>
+<div class="pair space"><div><h3>How the PyTorch model found the leg</h3><p>For each crank angle, the code solved the connected joints in sequence to locate the foot. The optimizer varied 27 quantities, including link geometry, axle position, and timing, to bring the foot through 14 target points in order.</p>
+<p>Jed ran the PyTorch optimization, starting with 10,000 Latin-hypercube samples. Differential evolution located promising designs, then batched Levenberg–Marquardt and least-squares refinement adjusted them. A separate NumPy check retested the saved geometry every 0.1° through a full crank turn.</p></div>
+<div><h3>What the loss function rewarded</h3><p>The loss summed squared residuals. Its path term averaged the squared distance between the foot and each target. Other terms penalized loss of floor contact, insufficient lift, link loops that could not close, poor transmission angles, and thin triangular plates.</p><p>A narrow foot plate could trace the curve accurately yet leave little acrylic around its pivots. Penalizing that geometry gave the optimizer a reason to accept a small path error for a stronger part.</p></div></div>
+<details><summary>Inspect the loss calculation</summary><p class="space">The path term below uses the simulator’s foot positions in the body frame. The full residual vector also includes the weighted mechanical penalties.</p>
+<pre><code># Path residuals from the team's PyTorch model
+miss = (to_body(v, F[:n]) - T.to(v)) / math.sqrt(n)
+
+# Equivalent scalar loss for the complete residual vector
+loss = residuals_v(v).square().sum()</code></pre>
+<p class="fine">The team defined the design constraints and validated the AI-assisted implementation.</p></details></section>
+
+<section id="build"><div class="kicker">Assembly and build</div><h2>One motor keeps three axles in time</h2>
+<div class="cards"><article><h3>Frame and linkages</h3><p>In CAD, we staggered crossing links across four planes. We laser-cut the links from 3 mm acrylic, pressed bearings into the pivots, and joined them with 5 mm pins. Printed PLA crossmembers tied the acrylic frame rails together.</p></article>
+<article><h3>Motor and drivetrain</h3><p>The front bracket carried a 12 V dual-shaft worm gearmotor. Coupled shafts drove the front cranks directly. Two 1:1 timing belts carried rotation to the middle and rear axles, preserving the phase set at assembly. The self-locking gearbox held position with power off.</p></article>
+<article><h3>Electronics and control</h3><p>A tethered 12 V supply powered the Cytron motor driver. A parallel branch fed an LM2596 converter set to 9 V for the Arduino Uno R3. The Arduino sent a fixed PWM command to the driver for open-loop speed control.</p></article></div>
+<div class="pair space"><figure>
+        <div class="frame"><span aria-hidden="true">Motor and timing belts</span><img src="figures/drivetrain.jpg" alt="Motor and timing belts" onerror="this.hidden=true"></div>
+        <figcaption>The front motor mount and equal-size pulleys set the layout of the three driven axles.</figcaption>
+      </figure>
+<figure>
+        <div class="frame"><span aria-hidden="true">Electronics platform</span><img src="figures/electronics.jpg" alt="Electronics platform" onerror="this.hidden=true"></div>
+        <figcaption>The printed platform carries the converter, Arduino, and motor driver between the frame rails.</figcaption>
+      </figure></div></section>
+
+<section id="testing"><div class="kicker">Challenges and solutions</div><h2>What changed under load</h2>
+<div class="split"><div><figure>
+        <div class="frame"><span aria-hidden="true">Acrylic leg and bearing joints</span><img src="figures/leg-detail.jpg" alt="Acrylic leg and bearing joints" onerror="this.hidden=true"></div>
+        <figcaption>Bearing seats, pivot pins, and overlapping links in the assembled leg.</figcaption>
+      </figure></div><dl>
+<dt>Bearing fit in laser-cut acrylic</dt><dd>A loose bearing could walk out as the layered leg flexed. An overly tight fit could crack the link during assembly. We cut a series of test holes and selected a hole diameter 0.15 mm smaller than the bearing’s outer diameter.</dd>
+<dt>Slip at the drive connections</dt><dd>A first walk at 25% speed exposed loose couplers and belt-drive connections. Tightening them restored timing. Epoxy reinforced the crank-to-shaft press fit for the demonstration, though slip returned at full speed. A keyed shaft would give the crank a positive mechanical connection.</dd>
+<dt>Front-leg fracture on the step</dt><dd>Climbing loaded the front leg enough to crack the acrylic. We replaced the damaged link and added material at its weak points while keeping the pivot centers fixed, preserving the synthesized foot path.</dd></dl></div>
+<div class="pair space"><div class="result"><h3>The robot climbed a 25 mm ledge</h3><p>That exceeded the brief by 5 mm. In a separate walking test, slow-motion footage against a marked scale put maximum foot lift at <strong>27 ± 2.2 mm</strong>, compared with our 30 mm target. Body lean and small deviations from the intended 180° phase offset could account for part of that difference.</p></div>
+<figure>
+        <div class="frame"><span aria-hidden="true">Hexapod stepping onto a ledge</span><img src="figures/step-up.jpg" alt="Hexapod stepping onto a ledge" onerror="this.hidden=true"></div>
+        <figcaption>Step-up trial with the front legs taking the load on the raised surface.</figcaption>
+      </figure></div></section>
+</main><footer><div class="wrap bar"><span>Béla Doehler · Engineering portfolio</span><a href="#main">Back to top ↑</a></div></footer>
+</body></html>
