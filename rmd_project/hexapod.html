@@ -51,7 +51,7 @@ footer { padding:28px 0; font-size:13px; }
 <h1>Single-motor hexapod</h1>
 <p class="lead">Six legs share one motor. To get the robot onto a ledge, we had to design when each foot moved forward as carefully as how high it lifted.</p></div>
 <figure>
-        <div class="frame"><span aria-hidden="true">Assembled hexapod</span><img src="figures/hexapod-assembled.jpg" alt="Assembled hexapod" onerror="this.hidden=true"></div>
+        <div class="frame"><span aria-hidden="true">Assembled hexapod</span><img src="figures/robot_close.JPG" alt="Assembled hexapod" onerror="this.hidden=true"></div>
         <figcaption>Six Jansen legs arranged in pairs around the front, middle, and rear axles.</figcaption>
       </figure></div>
 <div class="stats"><div><strong>20 mm</strong><span>Required ledge height</span></div><div><strong>25 mm</strong><span>Ledge climbed in testing</span></div><div><strong>1 motor</strong><span>Driving all six legs</span></div></div>
@@ -63,7 +63,7 @@ footer { padding:28px 0; font-size:13px; }
 <section id="synthesis"><div class="kicker">Linkage synthesis</div><h2>Lift before swinging forward</h2>
 <div class="pair"><div><p>Our first teardrop-shaped foot path looked suitable for walking. But the foot swept 33 mm forward while it was still below the ledge height, where it could catch the vertical face. We switched to a pill-shaped target with a flat stance and a raised return.</p><p>In the body-frame simulation, the teardrop candidate cleared 20 mm for only 29 mm of its 62 mm return. The final linkage stayed above that height across its full 103 mm return.</p></div>
 <figure>
-        <div class="frame"><span aria-hidden="true">Teardrop and pill foot paths</span><img src="figures/foot-path-comparison.png" alt="Teardrop and pill foot paths" onerror="this.hidden=true"></div>
+        <div class="frame"><span aria-hidden="true">Teardrop and pill foot paths</span><img src="figures/footpaths.png" alt="Teardrop and pill foot paths" onerror="this.hidden=true"></div>
         <figcaption>Foot travel relative to the chassis over one crank revolution. The 20 mm threshold marks the top of the ledge.</figcaption>
       </figure></div>
 <div class="pair space"><div><h3>How the PyTorch model found the leg</h3><p>For each crank angle, the code solved the connected joints in sequence to locate the foot. The optimizer varied 27 quantities, including link geometry, axle position, and timing, to bring the foot through 14 target points in order.</p>
