@@ -43,6 +43,24 @@ footer { padding:28px 0; font-size:13px; }
 .hero .frame img {
   object-fit: cover;
 }
+.footpath-frame {
+  aspect-ratio: auto;
+}
+
+.footpath-frame img {
+  position: static;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.footpath-frame img[hidden] {
+  display: none;
+}
+
+.footpath-frame:has(img:not([hidden])) > span {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -54,7 +72,7 @@ footer { padding:28px 0; font-size:13px; }
 <h1>Single-motor hexapod</h1>
 <p class="lead">Six legs share one motor. To get the robot onto a ledge, we had to design when each foot moved forward as carefully as how high it lifted.</p></div>
 <figure>
-        <div class="frame"><span aria-hidden="true">Assembled hexapod</span><img src="figures/robot_close.JPG" alt="Assembled hexapod" onerror="this.hidden=true"></div>
+        <div class="frame footpath-frame"><span aria-hidden="true">Assembled hexapod</span><img src="figures/robot_close.JPG" alt="Assembled hexapod" onerror="this.hidden=true"></div>
         <figcaption>Six Jansen legs arranged in pairs around the front, middle, and rear axles.</figcaption>
       </figure></div>
 <div class="stats"><div><strong>20 mm</strong><span>Required ledge height</span></div><div><strong>25 mm</strong><span>Ledge climbed in testing</span></div><div><strong>1 motor</strong><span>Driving all six legs</span></div></div>
